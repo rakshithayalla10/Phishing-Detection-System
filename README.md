@@ -22,6 +22,15 @@ The application is developed using Python and Flask, with HTML and CSS for the f
 - Identification of known URL shorteners.
 - Simple and user-friendly web interface.
 
+## 📸 Project Screenshots
+
+### Home Page
+![Home Page](screenshots/url%20detection1.png)
+
+### URL Analysis Result
+![Analysis Result](screenshots/url-detection2.png)
+
+
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
