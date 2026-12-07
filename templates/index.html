@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detection System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            text-align: center;
+            padding: 40px 15px;
+        }
+        .container {
+            background: #1e293b;
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        input {
+            width: 75%;
+            padding: 13px;
+            border-radius: 7px;
+            border: none;
+        }
+        button {
+            padding: 13px 20px;
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 25px;
+            background: #334155;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .warning { color: #fbbf24; }
+        .score { font-size: 30px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ Phishing Detection System</h1>
+        <p>Check a URL for suspicious warning signs</p>
+
+        <form method="POST">
+            <input type="text" name="url"
+                   placeholder="Enter website URL"
+                   value="{{ url }}" required>
+            <button type="submit">Analyze URL</button>
+        </form>
+
+        {% if score is not none %}
+        <div class="result">
+            <h2>Analysis Result</h2>
+            <p>URL: {{ url }}</p>
+            <p class="score">Risk Score: {{ score }}/100</p>
+            <h2>{{ result }}</h2>
+
+            {% if warnings %}
+                <h3>Detected Warning Signs</h3>
+                {% for warning in warnings %}
+                    <p class="warning">⚠️ {{ warning }}</p>
+                {% endfor %}
+            {% else %}
+                <p>No major warning signs detected.</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
